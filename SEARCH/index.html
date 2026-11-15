@@ -199,7 +199,12 @@
             hidePlayButton();
             showPic(1);
           } else {
-            slideshow();
+            // Search implicitly implies play slideshow, so toggle if paused
+            if (document.getElementById("buttonPlayPause").title === "Play") {
+              toggleFlow(document.getElementById("buttonPlayPause"));
+            } else {
+              slideshow();
+            }
           }
         }
       }
