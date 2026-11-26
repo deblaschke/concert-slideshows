@@ -52,7 +52,7 @@ function getDescription(path) {
   var result = "";
 
   // path is of format "*/file.jpg"
-  // file is of format "yyyymmdd_picture-description"
+  // file is of format "yymmdd_picture-description"
 
   // Process valid paths (must have directory separator and .jpg extension)
   path = decodeURI(path);
@@ -60,18 +60,18 @@ function getDescription(path) {
   if (index >= 0 && path.lastIndexOf(".jpg") > index) {
     var file = path.substring(index + 1, path.lastIndexOf("."));
 
-    // File begins with "yyyymmdd_" for slides
-    if (/^[0-9]{8}[_T]{1}/.test(file)) {
-      var date = file.substring(0, 8);
+    // File begins with "yymmdd_" for slides
+    if (/^[0-9]{6}[_T]{1}/.test(file)) {
+      var date = file.substring(0, 6);
 
-      if (/^[0-9]{8}_[C-Z]{1}[0-9]{7}/.test(file)) {
-        // Found digital camera picture name ("yyyymmdd_Annnnnnn")
-        result = file.substring(9, 17);
-        index = 17;
-      } else if (/^[0-9]{8}T[0-9]{6}/.test(file)) {
-        // Found cell phone camera picture name ("yyyymmddTnnnnnn")
-        result = file.substring(0, 8) + file.substring(9, 15);
+      if (/^[0-9]{6}_[C-Z]{1}[0-9]{7}/.test(file)) {
+        // Found digital camera picture name ("yymmdd_Annnnnnn")
+        result = file.substring(7, 15);
         index = 15;
+      } else if (/^[0-9]{6}T[0-9]{6}/.test(file)) {
+        // Found cell phone camera picture name ("yymmddTnnnnnn")
+        result = file.substring(0, 6) + file.substring(7, 13);
+        index = 13;
       }
 
       // Continue processing if recognized picture name
@@ -98,9 +98,9 @@ function getDescription(path) {
 
         // Add date on separate line
         result = result + "<BR>("
-                   + ["January","February","March","April","May","June","July","August","September","October","November","December"].at(date.substring(4, 6) - 1) + " "
-                   + (date.charAt(6) == '0' ? date.charAt(7) : date.substring(6, 8)) + ", "
-                   + date.substring(0, 4) + ")";
+                   + ["January","February","March","April","May","June","July","August","September","October","November","December"].at(date.substring(2, 4) - 1) + " "
+                   + (date.charAt(4) == '0' ? date.charAt(5) : date.substring(4, 6)) + ", 20"
+                   + date.substring(0, 2) + ")";
       }
     }
   }
