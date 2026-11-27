@@ -42,7 +42,7 @@ if ("URLSearchParams" in window) {
     SLIDESHOW_AUDIO = false;
   }
   urlParam = urlParams.get("date");
-  if (/^\d{8}$/.test(urlParam)) {
+  if (/^\d{6}$/.test(urlParam)) {
     SLIDESHOW_DATE = urlParam;
   }
 }
@@ -199,7 +199,7 @@ function reduceSlideshow() {
     var index = path.lastIndexOf("/");
     if (index >= 0 && path.lastIndexOf(".jpg") > index) {
       var file = path.substring(index + 1, path.lastIndexOf("."));
-      if (/^[0-9]{8}/.test(file) && (!file.startsWith(SLIDESHOW_DATE))) {
+      if (/^[0-9]{6}/.test(file) && (!file.startsWith(SLIDESHOW_DATE))) {
         slideshowElems[i].remove();
       }
     }
